@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WordQuest — The Word Game You Actually Want to Play</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">WORD<span>QUEST</span></div>
+    <div class="header-stats">
+      <div class="hstat"><span class="hstat-label">SCORE</span><span class="hstat-value" id="score">0</span></div>
+      <div class="hstat"><span class="hstat-label">LEVEL</span><span class="hstat-value" id="level">1</span></div>
+      <div class="hstat"><span class="hstat-label">STREAK</span><span class="hstat-value" id="streak">0</span></div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- START SCREEN -->
+  <section id="screen-start" class="screen">
+    <div class="hero">
+      <div class="hero-word" aria-hidden="true">
+        <span class="mini-tile t-correct">W</span><span class="mini-tile t-present">O</span><span class="mini-tile t-absent">R</span><span class="mini-tile t-correct">D</span><span class="mini-tile t-present">Q</span>
+      </div>
+      <h1>WORD<span>QUEST</span></h1>
+      <p class="tagline">Guess the hidden word. Climb the levels.<br>Beat your streak. Become a Word Master.</p>
+      <div class="mode-cards">
+        <div class="mode-card" id="card-campaign">
+          <div class="mode-emoji">&#9876;&#65039;</div>
+          <div class="mode-name">Campaign</div>
+          <div class="mode-desc">Words grow longer as you climb. 4 letters, then 5, then 6&hellip; How far can you get?</div>
+        </div>
+        <div class="mode-card" id="card-blitz">
+          <div class="mode-emoji">&#9889;&#65039;</div>
+          <div class="mode-name">Blitz</div>
+          <div class="mode-desc">90 seconds. As many words as you can crack. Pure adrenaline.</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btn-play">▶ &nbsp;Play Campaign</button>
+      <button class="btn btn-ghost" id="btn-blitz">⚡ Play Blitz (90s)</button>
+      <button class="btn btn-ghost" id="btn-how">How to play</button>
+      <div class="best-line" id="best-line"></div>
+    </div>
+  </section>
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-how" class="screen hidden">
+    <div class="panel">
+      <h2>How to play</h2>
+      <p>Guess the hidden word in <b>6 tries</b> or fewer.</p>
+      <p>Type with your keyboard or tap the on-screen keys, then press <b>Enter</b>.</p>
+      <div class="how-row"><span class="mini-tile t-correct">W</span><span class="how-text"><b>W</b> is in the word and in the right spot.</span></div>
+      <div class="how-row"><span class="mini-tile t-present">O</span><span class="how-text"><b>O</b> is in the word but in the wrong spot.</span></div>
+      <div class="how-row"><span class="mini-tile t-absent">R</span><span class="how-text"><b>R</b> is not in the word at all.</span></div>
+      <p>Longer words unlock as you level up. Hints reveal a letter (costs 50 pts, 2 per level). Win a level to bank points — the fewer guesses you use, the bigger the bonus. Lose all 6 tries and the quest ends.</p>
+      <p class="how-tip">💡 Tip: start with a word full of common vowels and consonants, like <b>CRANE</b> or <b>SLATE</b>.</p>
+      <button class="btn btn-primary" id="btn-how-back">Got it — let's play</button>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="screen-game" class="screen hidden">
+    <div class="game-top">
+      <div class="level-info">
+        <span id="level-label">Level 1 · 4 letters</span>
+        <span id="blitz-timer" class="blitz-timer hidden">⏱ 90</span>
+      </div>
+      <div class="game-actions">
+        <button class="btn btn-small" id="btn-hint" title="Reveal a letter (-50 pts)">💡 Hint <span id="hint-count">(2)</span></button>
+        <button class="btn btn-small" id="btn-quit" title="Quit to menu">✕ Menu</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div id="board" class="board"></div>
+    <div id="keyboard" class="keyboard"></div>
+    <div class="game-foot">
+      <span id="guesses-left">6 guesses left</span>
+      <span id="round-score">Round: 0 pts</span>
+    </div>
+  </section>
+
+  <!-- LEVEL COMPLETE -->
+  <section id="screen-win" class="screen hidden">
+    <div class="panel result-panel">
+      <div class="result-emoji">🎉</div>
+      <h2 id="win-title">Level Complete!</h2>
+      <p class="result-word">The word was <b id="win-word">CRANE</b></p>
+      <p id="win-detail">Solved in 3 guesses · +260 pts</p>
+      <div class="result-stats">
+        <div><span class="rs-label">Score</span><span class="rs-value" id="win-score">0</span></div>
+        <div><span class="rs-label">Streak</span><span class="rs-value" id="win-streak">0</span></div>
+        <div><span class="rs-label">Best</span><span class="rs-value" id="win-best">0</span></div>
+      </div>
+      <button class="btn btn-primary" id="btn-next">Next Level →</button>
+      <button class="btn btn-ghost" id="btn-share-win">📋 Share result</button>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-lose" class="screen hidden">
+    <div class="panel result-panel">
+      <div class="result-emoji">💔</div>
+      <h2>Quest Over</h2>
+      <p class="result-word">The word was <b id="lose-word">CRANE</b></p>
+      <p id="lose-detail">You reached Level 3 · 420 pts</p>
+      <div class="result-stats">
+        <div><span class="rs-label">Score</span><span class="rs-value" id="lose-score">0</span></div>
+        <div><span class="rs-label">Best</span><span class="rs-value" id="lose-best">0</span></div>
+        <div><span class="rs-label">Words solved</span><span class="rs-value" id="lose-solved">0</span></div>
+      </div>
+      <button class="btn btn-primary" id="btn-retry">↻ Try again</button>
+      <button class="btn btn-ghost" id="btn-share-lose">📋 Share result</button>
+      <button class="btn btn-ghost" id="btn-menu">Back to menu</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>WordQuest · 100% offline · no ads · no sign-up</span>
+    <button id="btn-sound" class="sound-toggle" title="Toggle sound">🔊</button>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
