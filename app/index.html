@@ -17,7 +17,7 @@
     </div>
   </header>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <!-- START SCREEN -->
   <section id="screen-start" class="screen">
@@ -57,6 +57,7 @@
       <div class="how-row"><span class="mini-tile t-absent">R</span><span class="how-text"><b>R</b> is not in the word at all.</span></div>
       <p>Longer words unlock as you level up. Hints reveal a letter (costs 50 pts, 2 per level). Win a level to bank points — the fewer guesses you use, the bigger the bonus. Lose all 6 tries and the quest ends.</p>
       <p class="how-tip">💡 Tip: start with a word full of common vowels and consonants, like <b>CRANE</b> or <b>SLATE</b>.</p>
+      <p class="how-tip">◐ Colour-blind? Tap <b>Contrast</b> in the footer for a colour-blind-safe blue/orange palette — the same green/yellow/orange meanings, in colours that stay distinct.</p>
       <button class="btn btn-primary" id="btn-how-back">Got it — let's play</button>
     </div>
   </section>
@@ -121,7 +122,10 @@
 
   <footer>
     <span>WordQuest · 100% offline · no ads · no sign-up</span>
-    <button id="btn-sound" class="sound-toggle" title="Toggle sound">🔊</button>
+    <span class="footer-btns">
+      <button id="btn-contrast" class="sound-toggle text-btn" title="High-contrast tiles (colour-blind safe)">◐ Contrast</button>
+      <button id="btn-sound" class="sound-toggle" title="Toggle sound">🔊</button>
+    </span>
   </footer>
 </div>
 <script src="game.js"></script>

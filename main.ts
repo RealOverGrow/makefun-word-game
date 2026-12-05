@@ -48,12 +48,14 @@ function main(): void {
         "Campaign levels: words grow from 4 to 6 letters as you climb",
         "Blitz mode: 90 seconds, as many words as you can crack",
         "Score, streaks, hints, sounds, shareable emoji result grid",
+        "Hints lock the revealed letter into your guess — the board can never lie about it",
+        "High-contrast mode: colour-blind-safe blue/orange tiles, persisted with the sound setting",
         "On-screen keyboard + physical keyboard, mouse + touch",
         "Win and lose states, level-complete and game-over screens",
         "Best score saved locally; 100% offline, no network, no ads"
       ],
       play: "Open app/index.html in any browser (desktop or phone). No build step, no server needed.",
-      words: { four_letter: 384, five_letter: 374, six_letter: 291 }
+      words: { four_letter: 687, five_letter: 774, six_letter: 531 }
     },
     files: { app: appFiles, screenshots: shotFiles },
     entrypoint: "app/index.html",

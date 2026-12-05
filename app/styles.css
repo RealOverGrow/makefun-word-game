@@ -17,6 +17,15 @@
   --radius: 14px;
 }
 
+/* High-contrast (colour-blind safe) palette — Okabe-Ito blue/orange.
+   Same meanings as green/yellow, in colours that stay distinct for
+   red-green colour blindness. */
+body.hc {
+  --correct: #0072b2;
+  --present: #e69f00;
+  --absent: #565b7a;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body { height: 100%; }
@@ -245,6 +254,10 @@ footer {
   margin-top: 14px;
 }
 .sound-toggle { background: none; border: none; font-size: 18px; cursor: pointer; }
+.sound-toggle.text-btn { font-size: 13px; font-weight: 700; color: var(--muted); font-family: inherit; padding: 3px 8px; border: 1px solid transparent; border-radius: 8px; }
+.sound-toggle.text-btn:hover { color: var(--text); border-color: var(--border); }
+.sound-toggle.text-btn.active { color: var(--gold); border-color: var(--gold); }
+.footer-btns { display: flex; gap: 6px; align-items: center; }
 
 /* ---------- animations ---------- */
 @keyframes pop { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
@@ -262,5 +275,7 @@ footer {
   .logo { font-size: 19px; letter-spacing: 1px; }
   .hstat { min-width: 54px; padding: 4px 6px; }
   .hstat-value { font-size: 15px; }
+  footer { flex-wrap: wrap; gap: 6px; }
+  .sound-toggle.text-btn { white-space: nowrap; }
   #app { padding: 12px 10px 10px; }
 }

@@ -31,12 +31,121 @@ const WORDS_6 = [
   "EACH","EAGER","EAGLE","EAR","EARLY","EARN","EARTH","EASE","EAST","EASY","EAT","ECHO","ECONOMY","EDGE","EDIT","EDUCATION","EFFECT","EFFORT","EGG","EIGHT","EITHER","ELBOW","ELDER","ELECT","ELEGANT","ELEMENT","ELEPHANT","ELITE","ELSE","EMAIL","EMERGE","EMOTION","EMPIRE","EMPLOY","EMPTY","ENABLE","END","ENEMY","ENERGY","ENGINE","ENGINEER","ENGLISH","ENJOY","ENOUGH","ENSURE","ENTER","ENTIRE","ENTRY","ENVELOPE","ENVY","EPIC","EQUAL","EQUIP","ERA","ERASE","ERROR","ESCAPE","ESSAY","ESSENTIAL","ESTATE","ESTIMATE","ETHICS","EVEN","EVENING","EVENT","EVERY","EVIDENCE","EVIL","EXACT","EXAM","EXAMINE","EXAMPLE","EXCEED","EXCEPT","EXCESS","EXCHANGE","EXCITE","EXCUSE","EXERCISE","EXHAUST","EXHIBIT","EXIST","EXIT","EXPAND","EXPECT","EXPENSE","EXPERT","EXPLAIN","EXPLODE","EXPLORE","EXPORT","EXPOSE","EXPRESS","EXTEND","EXTRA","EXTREME","EYE",
   "FACE","FACT","FACTOR","FACTORY","FADE","FAIL","FAIR","FAITH","FALL","FALSE","FAMILY","FAMOUS","FAN","FANCY","FAR","FARM","FASHION","FAST","FATE","FATHER","FAULT","FAVOR","FEAR","FEAST","FEATURE","FEBRUARY","FEDERAL","FEE","FEED","FEEL","FELLOW","FEMALE","FENCE","FESTIVAL","FETCH","FEVER","FEW","FICTION","FIELD","FIERCE","FIFTH","FIGHT","FIGURE","FILE","FILL","FILM","FINAL","FINANCE","FIND","FINE","FINGER","FINISH","FIRE","FIRM","FIRST","FISCAL","FISH","FIT","FIX","FLAG","FLAME","FLASH","FLAT","FLAVOR","FLEET","FLESH","FLIGHT","FLOAT","FLOOD","FLOOR","FLOUR","FLOW","FLOWER","FLY","FOCUS","FOG","FOLD","FOLK","FOLLOW","FOOD","FOOL","FOOT","FOR","FORCE","FOREIGN","FOREST","FORGET","FORK","FORM","FORMAL","FORMER","FORTH","FORTUNE","FORWARD","FOUND","FOUR","FRAME","FREE","FREEDOM","FREEZE","FRESH","FRIEND","FROM","FRONT","FROST","FRUIT","FUEL","FULL","FUN","FUND","FUNNY","FUTURE"
 ];
-const ALL_WORDS = [...WORDS_4, ...WORDS_5, ...WORDS_6];
+// ---- O-Z additions (the original lists only covered A-N answers) ----
+// Hand-curated common words so answers are no longer A-N only.
+const ADD_4 = [
+  "ONCE","ONLY","ONTO","OPEN","ORAL","OURS","OVEN","OVER",
+  "PACE","PACK","PAGE","PAIN","PAIR","PALE","PANE","PARK","PART","PASS","PAST","PATH",
+  "PEAK","PEAR","PECK","PEER","PELT","PICK","PILE","PINE","PINK","PINT","PIPE","PITY",
+  "PLAN","PLAY","PLEA","PLOT","PLUG","PLUS","POEM","POET","POND","POOL","POOR","PORK",
+  "PORT","POSE","POST","POUR","PRAY","PREY","PURE","PUSH","QUIT","QUIZ",
+  "RACE","RACK","RAIN","RAKE","RANK","RANT","RARE","RATE","READ","REAL","REAP","REED",
+  "REEF","REEL","REIN","RENT","REST","RICE","RICH","RIDE","RING","RIOT","RIPE","RISE",
+  "RISK","ROCK","RODE","ROLE","ROLL","ROOF","ROOM","ROOT","ROPE","ROSE","ROSY","RUDE",
+  "RUIN","RULE","RUSH","RUST","SAFE","SAIL","SALE","SALT","SAME","SAND","SANE","SAVE",
+  "SCAN","SEAL","SEAM","SEAT","SEED","SEEK","SEEM","SEEN","SELF","SELL","SEND","SENT",
+  "SHIP","SHOE","SHOP","SHOT","SHOW","SHUT","SICK","SIDE","SIGH","SIGN","SILK","SING",
+  "SINK","SITE","SIZE","SKIN","SLIM","SLIP","SLOW","SNAP","SNOW","SOAP","SOCK","SODA",
+  "SOFA","SOFT","SOIL","SOLD","SOLE","SOLO","SOME","SONG","SOON","SORE","SORT","SOUL",
+  "SOUP","SOUR","SPAN","SPIN","SPOT","STAB","STAG","STAR","STAY","STEM","STEP","STEW",
+  "STIR","STOP","STUN","SUCH","SUIT","SURE","SURF","SWIM",
+  "TACK","TAIL","TAKE","TALE","TALK","TALL","TAME","TANK","TAPE","TASK","TEAM","TEAR",
+  "TEEN","TELL","TEND","TENT","TERM","TEST","TEXT","THAN","THAT","THEM","THEN","THEY",
+  "THIN","THIS","TICK","TIDE","TILE","TILL","TIME","TINY","TIRE","TOLD","TOLL","TOMB",
+  "TONE","TOOK","TOOL","TORE","TORN","TOWN","TRAP","TRAY","TREE","TREK","TRIM","TRIO",
+  "TRIP","TROT","TRUE","TUBE","TUNE","TURN","TWIN","TYPE","UGLY","UNIT","UPON","URGE",
+  "USED","VAIN","VALE","VASE","VAST","VEIL","VEIN","VENT","VERB","VERY","VEST","VICE",
+  "VIEW","VINE","VISA","VOID","VOTE","WADE","WAGE","WAIT","WAKE","WALK","WALL","WANT",
+  "WARD","WARM","WARN","WASH","WAVE","WEAK","WEAR","WEEK","WEEP","WELL","WENT","WERE",
+  "WEST","WHAT","WHIP","WICK","WIDE","WIFE","WILD","WILL","WIND","WINE","WING","WINK",
+  "WIPE","WIRE","WISE","WISH","WITH","WOLF","WOOD","WOOL","WORD","WORK","WORM","WORN",
+  "WRAP","XRAY","YARD","YARN","YAWN","YEAR","YELL","YOGA","YOUR","ZERO","ZINC","ZONE","ZOOM"
+];
+const ADD_5 = [
+  "OCEAN","OFFER","OFTEN","OLIVE","ONION","ORDER","OTHER","OUGHT","OUNCE","OUTER","OWNER",
+  "PAINT","PANEL","PAPER","PARTY","PASTA","PATCH","PATIO","PAUSE","PEACE","PEACH","PEARL",
+  "PEDAL","PENNY","PERCH","PETAL","PHASE","PHONE","PHOTO","PIANO","PIECE","PIGGY","PILOT",
+  "PINCH","PINTO","PIPER","PITCH","PIZZA","PLACE","PLAIN","PLANE","PLANK","PLANT","PLATE",
+  "PLAZA","PLEAD","PLUCK","PLUMB","PLUME","PLUMP","PLUSH","POINT","POLAR","PORCH","POSER",
+  "POUND","POWER","PRANK","PRESS","PRICE","PRIDE","PRIME","PRINT","PRIOR","PRIZE","PROOF","PROUD",
+  "PROVE","PROWL","PROXY","PRUDE","PULSE","PUNCH","PUPIL","PUPPY","PURSE","PUTTY",
+  "QUAIL","QUAKE","QUEEN","QUERY","QUEST","QUICK","QUIET","QUILT","QUITE","QUOTA","QUOTE",
+  "RACER","RADAR","RADIO","RAINY","RAISE","RALLY","RANCH","RANGE","RAPID","RATIO","RAVEN",
+  "REACH","REACT","READY","REALM","REBEL","RECAP","REFER","REGAL","REIGN","RELAX","RELAY",
+  "RELIC","REMIT","REPLY","RESIN","RETRY","REUSE","REVEL","RIDER","RIDGE","RIFLE","RIGHT",
+  "RIGID","RINSE","RISEN","RISER","RIVAL","RIVER","ROACH","ROAST","ROBIN","ROBOT","ROCKY",
+  "ROGUE","ROOST","ROTOR","ROUGH","ROUND","ROUTE","ROYAL","RUGBY","RULER","RUMOR","RURAL",
+  "RUSTY","SAINT","SALAD","SATIN","SAUCE","SAUNA","SAVER","SAVOR","SCALE","SCARE","SCARF","SCENE",
+  "SCENT","SCORE","SCOUT","SCRAP","SCREW","SEIZE","SENSE","SERVE","SEVEN","SHADE","SHAKE",
+  "SHALL","SHAME","SHAPE","SHARE","SHARK","SHARP","SHAVE","SHEEP","SHEET","SHELF","SHELL",
+  "SHIFT","SHINE","SHINY","SHIRT","SHOCK","SHOOT","SHORE","SHORT","SHOUT","SIEGE","SIGHT",
+  "SILLY","SINCE","SIREN","SIXTY","SKILL","SKIRT","SKULL","SLACK","SLASH","SLATE","SLEEP",
+  "SLEET","SLICE","SLIDE","SLING","SLOPE","SMALL","SMART","SMASH","SMELL","SMILE","SMOKE",
+  "SNAKE","SNARE","SNEAK","SNIFF","SNOWY","SOBER","SOLAR","SOLID","SOLVE","SORRY","SOUND",
+  "SOUTH","SPACE","SPARE","SPARK","SPEAK","SPEAR","SPEED","SPELL","SPEND","SPICE","SPILL",
+  "SPINE","SPITE","SPLIT","SPOKE","SPOON","SPORT","SPRAY","SQUAD","STAFF","STAGE","STAIN",
+  "STAIR","STAKE","STALE","STALL","STAMP","STAND","STARE","START","STATE","STEAK","STEAL",
+  "STEAM","STEEL","STEEP","STEER","STICK","STIFF","STILL","STING","STOCK","STOLE","STONE",
+  "STOOD","STOOL","STORE","STORM","STORY","STOVE","STRAP","STRAW","STRIP","STUCK","STUDY",
+  "STUFF","STYLE","SUGAR","SUITE","SULKY","SUNNY","SUPER","SURGE","SWAMP","SWARM","SWEAR",
+  "SWEAT","SWEEP","SWEET","SWELL","SWEPT","SWIFT","SWING","SWORD","SWORE","TABLE","TASTE",
+  "TEACH","TEASE","TEETH","THANK","THEIR","THEME","THERE","THESE","THICK","THIEF","THING",
+  "THINK","THIRD","THOSE","THREE","THROW","THUMB","TIGER","TIGHT","TITLE","TOAST","TODAY",
+  "TOOTH","TOPIC","TOTAL","TOUCH","TOUGH","TOWEL","TOWER","TRACE","TRACK","TRADE","TRAIL",
+  "TRAIN","TRAMP","TREAT","TREND","TRIAL","TRIBE","TRICK","TROOP","TRUCK","TRUNK","TRUST",
+  "TRUTH","TULIP","TWICE","TWIST","UNCLE","UNDER","UNIFY","UNION","UNTIL","UPPER","URBAN",
+  "UTTER","VALID","VALUE","VAPOR","VERSE","VIDEO","VIGOR","VILLA","VIRUS","VISIT","VIVID",
+  "VOCAL","VOICE","WAIST","WASTE","WATCH","WATER","WEIGH","WEIRD","WHEAT","WHEEL","WHERE",
+  "WHICH","WHILE","WHITE","WHOLE","WHOSE","WIDOW","WIDTH","WITCH","WOMAN","WOMEN","WORLD",
+  "WORRY","WORSE","WORTH","WOULD","WOUND","WRECK","WRIST","WRITE","WRONG","YEAST","YIELD",
+  "YOUNG","YOUTH","ZEBRA"
+];
+const ADD_6 = [
+  "OCCUPY","OFFICE","OMELET","ONLINE","ONWARD","OPENLY","OPPOSE","OPTION","ORANGE","ORIGIN",
+  "OUTLET","OUTPUT","OYSTER","PACING","PACKED","PACKET","PADDLE","PAGODA","PAIRED","PALACE",
+  "PARADE","PARCEL","PARDON","PARENT","PARKED","PARKER","PARLOR","PARTLY","PASTOR","PASTRY",
+  "PATENT","PATROL","PEANUT","PEBBLE","PEDDLE","PENCIL","PEOPLE","PEPPER","PERIOD","PERMIT",
+  "PERSON","PETROL","PHRASE","PICKLE","PICNIC","PIERCE","PIGEON","PIRATE","PLACID","PLANET",
+  "PLEASE","PLEDGE","PLENTY","PLUNGE","PLURAL","POCKET","POETRY","POISON","POLICE","POLICY",
+  "POLISH","POLITE","PONDER","POORLY","POPLAR","POSTER","POTATO","POTTER","POWDER","PRAISE",
+  "PRAYER","PREACH","PREFER","PRETTY","PRIEST","PRINCE","PRISON","PROFIT",
+  "PROPER","PUBLIC","PUDDLE","PULLEY","PUNISH","PURPLE","PURSUE","PUZZLE",
+  "RABBIT","RACING","RANDOM","REASON","RECALL","RECENT","RECIPE","RECORD",
+  "REDUCE","REFUGE","REFUSE","REGARD","REGION","REGRET","REJECT","RELATE","RELIEF","REMAIN",
+  "REMARK","REMEDY","REMIND","REMOTE","REMOVE","REPAIR","REPEAT","REPORT","RESCUE","RESIST",
+  "RESORT","RESULT","RETIRE","RETURN","REVEAL","REWARD","RHYTHM","RIBBON","RIDING","RISING",
+  "ROCKET","RUBBER","RUNNER","SADDLE","SAFETY","SAILOR","SALARY","SALMON","SALUTE","SAMPLE",
+  "SAVING","SCHEME","SCHOOL","SCREAM","SCREEN","SCRIPT","SCULPT","SEARCH","SEASON",
+  "SECOND","SECRET","SECTOR","SECURE","SELECT","SENIOR","SERIES","SETTLE","SEVERE",
+  "SHADOW","SHIELD","SHOULD","SHOWER","SIGNAL","SILVER","SIMPLE",
+  "SINGER","SINGLE","SISTER","SLEEVE","SLIGHT","SMOOTH","SNEEZE","SOCCER","SOCIAL","SOURCE",
+  "SPEECH","SPIRIT","SPONGE","SPREAD","SPRING","SQUARE","SQUEAK","STABLE",
+  "STEADY","STREAM","STREET","STRESS","STRICT","STRIKE","STRING","STRONG","STUDIO",
+  "STUPID","SUBTLE","SUDDEN","SUMMER","SUNDAY","SUNSET","SUPPLY",
+  "SURVEY","SWITCH","SYMBOL","SYSTEM","TARGET","TEMPER","TEMPLE","TENNIS","THOUGH",
+  "THREAD","THRILL","THROAT","THRONE","TICKET","TOILET","TONGUE","TOWARD",
+  "TRAVEL","TUNNEL","TURKEY","UNITED","UNLESS","USEFUL",
+  "VACANT","VACUUM","VALLEY","VANISH","VELVET","VICTIM","VIOLIN","VISION",
+  "VOLUME","VOYAGE","WALLET","WANDER","WEALTH","WINDOW","WINNER",
+  "WINTER","WISDOM","WITHIN","WONDER","WRITER","YELLOW","KITTEN","QUIVER","ZIPPER"
+];
+// Answers must be common words: exclude plurals, verb forms and non-words.
+const ANSWER_DENY = new Set([
+  "DAYS","DOES","DOTS","EGGS","ENVI",          // plurals / verb form / not a word
+  "ASKED","BEGAN","BEGUN","BEING","AROSE","MEANT" // past-tense / participle forms
+]);
+const ALL_WORDS = [...WORDS_4, ...WORDS_5, ...WORDS_6, ...ADD_4, ...ADD_5, ...ADD_6];
 const wordsOfLength = n => [...new Set(ALL_WORDS.filter(w => w.length === n))];
+const answersOfLength = n => wordsOfLength(n).filter(w => !ANSWER_DENY.has(w));
 const VALID = new Set(ALL_WORDS);
 
 // ---- Sound (WebAudio, generated — no files) ----
+// Sound + contrast preferences persist across visits.
 let audioCtx = null, soundOn = true;
+try { soundOn = localStorage.getItem("wordquest-sound") !== "off"; } catch (e) {}
+let highContrast = false;
+try { highContrast = localStorage.getItem("wordquest-contrast") === "on"; } catch (e) {}
+if (highContrast) document.body.classList.add("hc");
 function beep(freq, dur, type, vol) {
   if (!soundOn) return;
   try {
@@ -71,12 +180,14 @@ const state = {
   row: 0,
   col: 0,
   guesses: [],           // [{word, marks[]}]
-  current: "",
+  current: [],           // letters typed in the current row ("" = empty slot)
+  locked: {},            // position -> letter revealed by a hint (cannot be retyped)
   over: false,
   hintsLeft: 2,
   revealed: {},          // position -> letter
   blitzLeft: 90,
-  blitzTimer: null
+  blitzTimer: null,
+  blitzNext: null        // pending next-word timeout in Blitz
 };
 let stats = { played: 0, won: 0, best: 0 };
 try { stats = JSON.parse(localStorage.getItem("wordquest-stats") || "null") || stats; } catch (e) {}
@@ -105,7 +216,7 @@ function wordLenForLevel(level) {
   return 6;
 }
 function pickAnswer() {
-  const pool = wordsOfLength(state.wordLen).filter(w => w !== state.answer);
+  const pool = answersOfLength(state.wordLen).filter(w => w !== state.answer);
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
@@ -171,13 +282,20 @@ function startCampaign() {
   state.level = 1; state.score = 0; state.streak = 0; state.solved = 0;
   startLevel();
 }
+function stopBlitz() {
+  clearInterval(state.blitzTimer);
+  clearTimeout(state.blitzNext);
+  $("blitz-timer").classList.add("hidden");
+}
 function startBlitz() {
   state.mode = "blitz";
   state.level = 1; state.score = 0; state.streak = 0; state.solved = 0;
   state.blitzLeft = 90;
   startLevel();
+  stopBlitz();
   $("blitz-timer").classList.remove("hidden");
-  clearInterval(state.blitzTimer);
+  $("blitz-timer").textContent = "⏱ 90";
+  $("blitz-timer").classList.remove("low");
   state.blitzTimer = setInterval(() => {
     state.blitzLeft--;
     const t = $("blitz-timer");
@@ -189,7 +307,9 @@ function startBlitz() {
 function startLevel() {
   state.wordLen = state.mode === "blitz" ? 5 : wordLenForLevel(state.level);
   state.answer = pickAnswer();
-  state.row = 0; state.col = 0; state.guesses = []; state.current = "";
+  state.row = 0; state.guesses = [];
+  state.current = Array(state.wordLen).fill("");
+  state.locked = {};
   state.over = false; state.hintsLeft = 2; state.revealed = {};
   $("level-label").textContent = state.mode === "blitz"
     ? "Blitz · 5 letters · word " + (state.solved + 1)
@@ -197,32 +317,41 @@ function startLevel() {
   $("hint-count").textContent = "(" + state.hintsLeft + ")";
   $("btn-hint").disabled = false;
   $("guesses-left").textContent = MAX_TRIES + " guesses left";
-  $("round-score").textContent = "Round: 0 pts";
+  updateRoundScore();
   $("progress-bar").style.width = "0%";
   buildBoard();
   buildKeyboard();
   updateHeader();
   show("game");
 }
+// Re-render the current row from state.current + state.locked so the board
+// can never disagree with the word that will be submitted.
+function renderCurrentRow() {
+  for (let i = 0; i < state.wordLen; i++) {
+    const tile = $("tile-" + state.row + "-" + i);
+    const letter = state.current[i] || "";
+    tile.textContent = letter;
+    tile.classList.toggle("filled", letter !== "");
+    tile.classList.toggle("revealed", !!state.locked[i]);
+  }
+}
 function pressKey(k) {
   if (state.over) return;
   if (k === "ENTER") return submitGuess();
   if (k === "BACK") {
-    if (state.current.length > 0) {
-      state.current = state.current.slice(0, -1);
-      state.col--;
-      const tile = $("tile-" + state.row + "-" + state.col);
-      tile.textContent = ""; tile.classList.remove("filled");
-      sfx.key();
+    // Delete the last typed (non-locked) letter.
+    for (let i = state.wordLen - 1; i >= 0; i--) {
+      if (state.current[i] && !state.locked[i]) { state.current[i] = ""; break; }
     }
+    renderCurrentRow();
+    sfx.key();
     return;
   }
-  if (state.current.length >= state.wordLen) return;
-  state.current += k;
-  const tile = $("tile-" + state.row + "-" + state.col);
-  tile.textContent = k;
-  tile.classList.add("filled");
-  state.col++;
+  // Type into the first empty, non-locked slot (hint letters stay put).
+  const i = state.current.findIndex((ch, idx) => ch === "" && !state.locked[idx]);
+  if (i === -1) return;
+  state.current[i] = k;
+  renderCurrentRow();
   sfx.key();
 }
 function markGuess(guess, answer) {
@@ -239,15 +368,14 @@ function markGuess(guess, answer) {
   return marks;
 }
 function submitGuess() {
-  if (state.current.length < state.wordLen) {
+  if (state.current.some(ch => ch === "")) {
     shakeRow();
     toast("Not enough letters");
     sfx.bad();
     return;
   }
-  const guess = state.current;
-  if (!VALID.has(guess) && guess.length === state.wordLen) {
-    // Allow any real dictionary word; our list is the dictionary.
+  const guess = state.current.join("");
+  if (!VALID.has(guess)) {
     shakeRow();
     toast("Not in word list");
     sfx.bad();
@@ -259,7 +387,7 @@ function submitGuess() {
   marks.forEach((m, i) => {
     setTimeout(() => {
       const tile = $("tile-" + r + "-" + i);
-      tile.classList.remove("filled");
+      tile.classList.remove("filled", "revealed");
       tile.classList.add(m);
       paintKey(guess[i], m);
       sfx.flip();
@@ -267,9 +395,12 @@ function submitGuess() {
   });
   const used = state.row + 1;
   const won = guess === state.answer;
-  state.row++; state.col = 0; state.current = "";
+  state.row++;
+  state.current = Array(state.wordLen).fill("");
+  state.locked = {};
   $("guesses-left").textContent = (MAX_TRIES - used) + " guesses left";
   $("progress-bar").style.width = Math.round((used / MAX_TRIES) * 100) + "%";
+  updateRoundScore();
   setTimeout(() => {
     if (won) onWin(used);
     else if (used >= MAX_TRIES) onLose();
@@ -280,6 +411,10 @@ function shakeRow() {
   row.classList.remove("shake");
   void row.offsetWidth;
   row.classList.add("shake");
+}
+function updateRoundScore() {
+  // Points this word is worth if solved on the next guess.
+  $("round-score").textContent = "Solve now: +" + roundPoints(state.row + 1) + " pts";
 }
 function roundPoints(used) {
   // Base 100 + 40 per unused guess + streak bonus, scaled by word length.
@@ -297,7 +432,9 @@ function onWin(used) {
   if (state.mode === "blitz") {
     toast("+" + pts + " pts! Next word…");
     updateHeader();
-    setTimeout(startLevel, 900);
+    // Don't queue a new word if the clock already ran out mid-flip.
+    clearTimeout(state.blitzNext);
+    state.blitzNext = setTimeout(() => { if (state.blitzLeft > 0) startLevel(); }, 900);
     return;
   }
   $("win-word").textContent = state.answer;
@@ -315,8 +452,7 @@ function onLose() {
   saveStats();
   sfx.lose();
   state.over = true;
-  clearInterval(state.blitzTimer);
-  $("blitz-timer").classList.add("hidden");
+  stopBlitz();
   $("lose-word").textContent = state.answer;
   $("lose-detail").textContent = state.mode === "blitz"
     ? "Blitz over · " + state.solved + " words solved · " + state.score + " pts"
@@ -333,20 +469,22 @@ function blitzOver() {
 }
 function useHint() {
   if (state.over || state.hintsLeft <= 0) return;
+  // Reveal a position that is not already correct in the current row, and
+  // lock the letter into the guess so the board can never lie about it.
   const hidden = [];
   for (let i = 0; i < state.wordLen; i++) {
-    if (!state.revealed[i]) hidden.push(i);
+    if (!state.locked[i] && state.current[i] !== state.answer[i]) hidden.push(i);
   }
-  if (!hidden.length) return;
+  if (!hidden.length) { toast("Nothing left to reveal here"); return; }
   const pos = hidden[Math.floor(Math.random() * hidden.length)];
+  state.locked[pos] = state.answer[pos];
   state.revealed[pos] = state.answer[pos];
+  state.current[pos] = state.answer[pos];
   state.hintsLeft--;
   state.score = Math.max(0, state.score - 50);
   $("hint-count").textContent = "(" + state.hintsLeft + ")";
   if (state.hintsLeft <= 0) $("btn-hint").disabled = true;
-  const tile = $("tile-" + state.row + "-" + pos);
-  tile.textContent = state.answer[pos];
-  tile.classList.add("revealed");
+  renderCurrentRow();
   toast("Hint: position " + (pos + 1) + " is " + state.answer[pos] + "  (−50 pts)");
   updateHeader();
   beep(880, 0.15, "sine", 0.07);
@@ -355,7 +493,7 @@ function shareText() {
   const emoji = { correct: "🟩", present: "🟨", absent: "⬛" };
   const grid = state.guesses.map(g => g.marks.map(m => emoji[m]).join("")).join("\n");
   const head = state.mode === "blitz"
-    ? "WordQuest ⚡ Blitz — " + state.solved + " words, " + state.score + " pts"
+    ? "WordQuest ⚡ Blitz — " + state.solved + (state.solved === 1 ? " word, " : " words, ") + state.score + " pts"
     : "WordQuest 🏆 Level " + state.level + " — " + state.score + " pts, streak " + state.streak;
   return head + "\n\n" + grid + "\n\nPlay WordQuest — the word game you actually want to play.";
 }
@@ -377,18 +515,30 @@ $("btn-how").onclick = () => show("how");
 $("btn-how-back").onclick = startCampaign;
 $("btn-next").onclick = () => { state.level++; startLevel(); };
 $("btn-retry").onclick = () => { state.mode === "blitz" ? startBlitz() : startCampaign(); };
-$("btn-menu").onclick = () => { clearInterval(state.blitzTimer); $("blitz-timer").classList.add("hidden"); show("start"); refreshBestLine(); };
-$("btn-quit").onclick = () => { clearInterval(state.blitzTimer); $("blitz-timer").classList.add("hidden"); show("start"); refreshBestLine(); };
+$("btn-menu").onclick = () => { stopBlitz(); show("start"); refreshBestLine(); };
+$("btn-quit").onclick = () => { stopBlitz(); show("start"); refreshBestLine(); };
 $("btn-hint").onclick = useHint;
 $("btn-share-win").onclick = copyShare;
 $("btn-share-lose").onclick = copyShare;
 $("btn-sound").onclick = () => {
   soundOn = !soundOn;
+  try { localStorage.setItem("wordquest-sound", soundOn ? "on" : "off"); } catch (e) {}
   $("btn-sound").textContent = soundOn ? "🔊" : "🔇";
+};
+$("btn-contrast").onclick = () => {
+  highContrast = !highContrast;
+  document.body.classList.toggle("hc", highContrast);
+  try { localStorage.setItem("wordquest-contrast", highContrast ? "on" : "off"); } catch (e) {}
+  $("btn-contrast").classList.toggle("active", highContrast);
 };
 document.addEventListener("keydown", e => {
   if ($("screen-game").classList.contains("hidden")) {
-    if (e.key === "Enter" && !$("screen-start").classList.contains("hidden")) startCampaign();
+    // Enter advances from any result screen, not just the start screen.
+    if (e.key === "Enter") {
+      if (!$("screen-start").classList.contains("hidden")) startCampaign();
+      else if (!$("screen-win").classList.contains("hidden")) { state.level++; startLevel(); }
+      else if (!$("screen-lose").classList.contains("hidden")) { state.mode === "blitz" ? startBlitz() : startCampaign(); }
+    }
     return;
   }
   if (/^[a-zA-Z]$/.test(e.key)) pressKey(e.key.toUpperCase());
@@ -401,6 +551,9 @@ function refreshBestLine() {
     : "";
 }
 refreshBestLine();
+// Restore persisted toggles.
+$("btn-sound").textContent = soundOn ? "🔊" : "🔇";
+$("btn-contrast").classList.toggle("active", highContrast);
 // Debug/testing hook: lets automated screenshots read the current answer.
 window.__WQ = state;
 
